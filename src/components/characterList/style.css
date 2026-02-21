@@ -1,15 +1,15 @@
 .listContainer { 
+ 
     align-items: center;
-
 }
 
 .changePageConatiner {
     display: flex;
     flex-direction: row;
+ 
 }
 
 .changePageButton {
-    border: thick;
     border-color: purple;
     background: fixed;
     background-color: cadetblue;

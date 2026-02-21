@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { CharacterType } from "../../types";
 import { CharacterCard } from "../characterCard";
 import { api } from "../../api/api";
+import "./style.css"
 
 export const CharacterLsit = () => {
 const [characters, setCharacters] = useState<CharacterType[]>([]);
@@ -13,17 +14,12 @@ const [characters, setCharacters] = useState<CharacterType[]>([]);
     setPage(page + 1);
   }
 
-  const previousPage = ():void => {
-    setPage(page - 1);
-  }
-
   const fetchCharacters = async (page: number) => {
     setLoading(true);
     await api
       .get(`/people/?page=${page}`)
       .then((e) => {
-        const charactersToAdd: CharacterType[] = e.data.results;
-        charactersToAdd.forEach((c) => characters.push(c))
+        setCharacters(prev => [...prev, ...e.data.results]);
       })
       .catch((e) => {
         setError(`Error al obtener los datos: ${e}`);
@@ -38,21 +34,19 @@ const [characters, setCharacters] = useState<CharacterType[]>([]);
   }, [page]);
 
     return (
-    <>
+    
     <div className="listContainer">
       {loading && <h2>Loading...</h2>}
       {error && <h3>Error: {error}</h3>}
         <div className="changePageContainer">
-          <button className="changePageButton" onClick={ previousPage }>Página Anterior</button>
           <button className="changePageButton" onClick={ nextPage }>Siguiente Página</button>
         </div>
           {!loading &&
           characters.map((e) => <CharacterCard character={e} />)}
         <div className="changePageContainer">
-          <button className="changePageButton" onClick={ previousPage }>Página Anterior</button>
           <button className="changePageButton" onClick={ nextPage }>Siguiente Página</button>
         </div>
     </div>
-    </>
+    
     )
 }
