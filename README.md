@@ -1,75 +1,20 @@
-# React + TypeScript + Vite
+Instalar dependencias:
+  -Ejecutar en la terminal de la raíz del proyecto npm install.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ejecutar Proyecto:
+  -Ejecutar en la terminal de la raíz del proyecto npm run dev. 
 
-Currently, two official plugins are available:
+Explicacción proyecto:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+  He estructurado el proyecto mediante, dentro del src, la implementación de una carpeta para la inicialización de la api mediante axios, otra para los componentes (que son los que se piden en el enunciado) estructurados a su vez en carpetas con sus propios index.tsx y style.css. He optado por esto en vez de por poner a estos archivos el nombre propio de cada componente y no estructurarlos en carpetas, debido a que creo que se ve mejor cuando empiezas a tener una cantidad considerable de ellos.
 
-## React Compiler
+  Támbien, he creado una carpeta para definir el tipo personaje que luego será usado en los componentes CharacterCard y CharacterLsit.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+  La lógica principal está en characterCard y CharacterList. CharacterCard, es un componente que puede recibir como parámetro un id o un objeto tipo CharacterType. En el caso de que se le pase un id, busca directamente en la api los datos correspondientes del presonaje con ese id para su representación. Está función realmente no se usa en este programa, puesto que la api no te devolvía el id de un personaje al realizar la petición de sus datos y además, no buscamos buscar personajes por su id, pero lo he dejado ya que me he basado en un ejemplo de clase que lo hacía de esta manera, y pienso que en un caso de uso real estaría bien tener esta opción para el escalado del proyecto.
 
-Note: This will impact Vite dev & build performances.
+  Por otro lado, CharacterList realiza una llamada a la api mediante una función asíncrona fetchCharacters, la cual se encarga de añadir a la señal de estado characters (que es un array de tipo CHaracterType) la lista de personajes de una página específicada por otra señal que se le pasa como parámetro. Tambíen se controla en esta función el estado de carga y error.
 
-## Expanding the ESLint configuration
+  Tras esto, mediante un mapeo de este array de personajes, se transforma cada personaje en un componente tipo CharacterType pasándoselo como parámetro.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+  Por último, el componente app solo llama a al componente chracterList sin pasarle ningún parámetro.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
